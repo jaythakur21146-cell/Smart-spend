@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mentor Profile - Aman Sharma</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e0e3e5",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-fixed-dim": "#6bd8cb",
+                        "on-surface-variant": "#464555",
+                        "on-secondary-container": "#fffbff",
+                        "on-tertiary-container": "#81eddf",
+                        "on-tertiary-fixed": "#00201d",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#c3c0ff",
+                        "primary-container": "#4f46e5",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "secondary-fixed": "#f0dbff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-container": "#dad7ff",
+                        "on-surface": "#191c1e",
+                        "primary": "#3525cd",
+                        "secondary-fixed-dim": "#ddb8ff",
+                        "tertiary-container": "#006c63",
+                        "secondary-container": "#9e41f5",
+                        "surface-tint": "#4d44e3",
+                        "on-background": "#191c1e",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#777587",
+                        "on-secondary-fixed-variant": "#6800b4",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#0f0069",
+                        "on-secondary-fixed": "#2c0051",
+                        "secondary": "#831ada",
+                        "outline-variant": "#c7c4d8",
+                        "surface-dim": "#d8dadc",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed": "#e2dfff",
+                        "surface-container": "#eceef0",
+                        "tertiary-fixed": "#89f5e7",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "background": "#f7f9fb",
+                        "tertiary": "#00524b",
+                        "surface-variant": "#e0e3e5",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2d3133"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "margin-desktop": "40px",
+                        "unit": "4px",
+                        "container-max-width": "1280px",
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "body-base": ["Inter"],
+                        "display-lg-mobile": ["Geist"],
+                        "ai-score": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-base": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "ai-score": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style type="text/css">
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9fb; color: #191c1e; }
+        .glass-panel { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid #E2E8F0; }
+        .ai-insight { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border-left: 2px solid #9e41f5; }
+        .ambient-shadow { box-shadow: 0 4px 20px rgba(53, 37, 205, 0.1); }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-safe">
+<!-- Content Area (Canvas) -->
+<main class="w-full max-w-[480px] mx-auto px-margin-mobile pt-6 pb-24 flex flex-col gap-stack-lg">
+<!-- Header / Back Action (Task-focused context) -->
+<header class="flex items-center justify-between mb-4">
+<button class="flex items-center text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined mr-2">arrow_back</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider">Back</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</header>
+<!-- Profile Header -->
+<section class="flex flex-col items-center text-center">
+<div class="relative mb-6">
+<img class="w-28 h-28 rounded-full object-cover border-4 border-surface shadow-sm shadow-primary/10" data-alt="A professional headshot of a confident male AI engineer in his late twenties. He has short dark hair and a neat beard, wearing a smart casual navy blue shirt. The background is a slightly blurred, bright modern office setting with glass partitions and subtle natural light. The lighting on his face is soft and even, highlighting his approachable and intelligent demeanor. The overall aesthetic is clean, modern, and high-end tech SaaS." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBpiOqAlSa53hZAgtS_XOHpEFLzBbIu1qcvyZMVHZ-mJyJPLhkKWoIyENpqmZ7mmBZvYw5iLEj9evy6pSp3wptbFZpAdIfbPesPvJkNNiXBIoEon-4XKi9bEfa1S2H0Ya1SIodc3xddpqwQNnBUByY0_Yko7r9yB3I8aO8bc-ZACEMKdCQF8fcLMzM6e0HTd59E1uTFYD-ZCJ_3c9TinJM4wKYMIb-iRuWmbK5RTQ46pRDwTDkrVFV"/>
+<div class="absolute bottom-0 right-0 bg-secondary text-on-secondary w-8 h-8 rounded-full flex items-center justify-center border-2 border-surface shadow-md">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface mb-2">Aman Sharma</h1>
+<p class="font-body-base text-body-base text-primary font-medium mb-1">AI Engineer at Google</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4 flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">work</span>
+                4 Years Experience
+            </p>
+<!-- AI Insight Box -->
+<div class="ai-insight p-4 rounded-lg w-full text-left flex gap-3 mt-2">
+<span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">auto_awesome</span>
+<div>
+<h4 class="font-label-caps text-label-caps text-secondary mb-1">Why CareerBridge AI recommends this mentor</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                        "Aman's transition from student to AI Engineer at a top tech firm aligns with your goals, and his expertise directly addresses your missing skills."
+                    </p>
+</div>
+</div>
+</section>
+<!-- Expertise Section -->
+<section class="glass-panel p-6 rounded-xl ambient-shadow">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-4 tracking-wider uppercase">Expertise</h3>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface font-body-sm text-body-sm">
+                    Python
+                </span>
+<span class="inline-flex items-center px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface font-body-sm text-body-sm">
+                    Machine Learning
+                </span>
+<span class="inline-flex items-center px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface font-body-sm text-body-sm gap-1">
+                    Deep Learning
+                    <span class="material-symbols-outlined text-[12px] text-tertiary">star</span>
+</span>
+<span class="inline-flex items-center px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface font-body-sm text-body-sm gap-1">
+                    Generative AI
+                    <span class="material-symbols-outlined text-[12px] text-tertiary">star</span>
+</span>
+</div>
+</section>
+<!-- Career Journey Timeline -->
+<section class="glass-panel p-6 rounded-xl ambient-shadow">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-6 tracking-wider uppercase">Career Journey</h3>
+<div class="relative pl-6 space-y-6">
+<!-- Timeline track -->
+<div class="absolute left-[11px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-primary via-primary-container to-surface-container-high"></div>
+<!-- Node 4 (Current) -->
+<div class="relative">
+<div class="absolute -left-[30px] top-1 w-4 h-4 rounded-full bg-primary border-4 border-surface shadow-[0_0_8px_rgba(53,37,205,0.4)]"></div>
+<p class="font-body-base text-body-base font-semibold text-on-surface">AI Engineer</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Google</p>
+</div>
+<!-- Node 3 -->
+<div class="relative">
+<div class="absolute -left-[28px] top-1 w-3 h-3 rounded-full bg-surface border-2 border-primary"></div>
+<p class="font-body-base text-body-base font-medium text-on-surface">ML Engineer</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">TechCorp Inc.</p>
+</div>
+<!-- Node 2 -->
+<div class="relative">
+<div class="absolute -left-[28px] top-1 w-3 h-3 rounded-full bg-surface border-2 border-primary-container"></div>
+<p class="font-body-base text-body-base font-medium text-on-surface">Data Analyst Intern</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Startup XYZ</p>
+</div>
+<!-- Node 1 -->
+<div class="relative">
+<div class="absolute -left-[28px] top-1 w-3 h-3 rounded-full bg-surface-container-high border-2 border-outline-variant"></div>
+<p class="font-body-base text-body-base font-medium text-on-surface">Student</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">University of Technology</p>
+</div>
+</div>
+</section>
+<!-- Industry Projects -->
+<section class="glass-panel p-6 rounded-xl ambient-shadow">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-4 tracking-wider uppercase">Industry Projects</h3>
+<div class="space-y-4">
+<div class="p-4 rounded-lg bg-surface-container-lowest border border-surface-variant hover:border-primary-fixed transition-colors">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded bg-primary-fixed-dim/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">model_training</span>
+</div>
+<div>
+<h4 class="font-body-base text-body-base font-semibold text-on-surface mb-1">Recommendation Engine</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Built a scalable collaborative filtering system handling millions of daily interactions.</p>
+</div>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-lowest border border-surface-variant hover:border-primary-fixed transition-colors">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded bg-secondary-fixed-dim/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary">forum</span>
+</div>
+<div>
+<h4 class="font-body-base text-body-base font-semibold text-on-surface mb-1">LLM Application</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Fine-tuned and deployed internal RAG architecture for enterprise knowledge retrieval.</p>
+</div>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-lowest border border-surface-variant hover:border-primary-fixed transition-colors">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded bg-tertiary-fixed-dim/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary">visibility</span>
+</div>
+<div>
+<h4 class="font-body-base text-body-base font-semibold text-on-surface mb-1">Computer Vision System</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Developed real-time object detection models for autonomous edge devices.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Action Bar (Fixed) -->
+<div class="fixed bottom-0 left-0 w-full bg-surface/90 backdrop-blur-lg border-t border-outline-variant/30 p-4 z-50">
+<div class="max-w-[480px] mx-auto flex gap-3">
+<button class="flex-1 bg-primary text-on-primary font-body-base text-body-base font-semibold py-3 rounded-lg shadow-sm shadow-primary/20 hover:scale-[1.02] transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">handshake</span>
+                    Request Mentorship
+                </button>
+</div>
+</div>
+</main>
+</body></html>

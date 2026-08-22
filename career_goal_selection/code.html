@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareerBridge AI - Career Goal Selection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-highest": "#e0e3e5",
+                      "inverse-on-surface": "#eff1f3",
+                      "tertiary-fixed-dim": "#6bd8cb",
+                      "on-surface-variant": "#464555",
+                      "on-secondary-container": "#fffbff",
+                      "on-tertiary-container": "#81eddf",
+                      "on-tertiary-fixed": "#00201d",
+                      "on-tertiary": "#ffffff",
+                      "surface": "#f7f9fb",
+                      "on-secondary": "#ffffff",
+                      "inverse-primary": "#c3c0ff",
+                      "primary-container": "#4f46e5",
+                      "on-error": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed-variant": "#005049",
+                      "secondary-fixed": "#f0dbff",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "surface-container-low": "#f2f4f6",
+                      "on-primary-container": "#dad7ff",
+                      "on-surface": "#191c1e",
+                      "primary": "#3525cd",
+                      "secondary-fixed-dim": "#ddb8ff",
+                      "tertiary-container": "#006c63",
+                      "secondary-container": "#9e41f5",
+                      "surface-tint": "#4d44e3",
+                      "on-background": "#191c1e",
+                      "surface-bright": "#f7f9fb",
+                      "surface-container-lowest": "#ffffff",
+                      "outline": "#777587",
+                      "on-secondary-fixed-variant": "#6800b4",
+                      "on-primary": "#ffffff",
+                      "on-primary-fixed": "#0f0069",
+                      "on-secondary-fixed": "#2c0051",
+                      "secondary": "#831ada",
+                      "outline-variant": "#c7c4d8",
+                      "surface-dim": "#d8dadc",
+                      "error-container": "#ffdad6",
+                      "surface-container-high": "#e6e8ea",
+                      "primary-fixed": "#e2dfff",
+                      "surface-container": "#eceef0",
+                      "tertiary-fixed": "#89f5e7",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "background": "#f7f9fb",
+                      "tertiary": "#00524b",
+                      "surface-variant": "#e0e3e5",
+                      "error": "#ba1a1a",
+                      "inverse-surface": "#2d3133"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-md": "16px",
+                      "margin-desktop": "40px",
+                      "unit": "4px",
+                      "container-max-width": "1280px",
+                      "stack-lg": "32px",
+                      "stack-sm": "8px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Geist"
+                      ],
+                      "label-caps": [
+                              "Geist"
+                      ],
+                      "body-base": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Geist"
+                      ],
+                      "ai-score": [
+                              "Geist"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Geist"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-base": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "ai-score": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+        }
+        .career-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .career-card.selected {
+            border-color: theme('colors.primary');
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 20px -2px rgba(53, 37, 205, 0.15);
+            transform: translateY(-2px);
+        }
+        .career-card.selected .card-icon-bg {
+            background: theme('colors.primary-container');
+        }
+        .career-card.selected .card-icon {
+            color: theme('colors.on-primary-container');
+            font-variation-settings: 'FILL' 1;
+        }
+        .career-card.selected .selection-ring {
+            border-color: theme('colors.primary');
+            background-color: theme('colors.primary');
+        }
+        .career-card.selected .selection-ring::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+      </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen font-body-base flex flex-col relative pb-32">
+<!-- Top Navigation Anchor (from JSON) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-stack-sm bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm shadow-primary/5">
+<button class="text-on-surface-variant hover:bg-primary/5 transition-all duration-200 p-2 rounded-full flex items-center justify-center active:scale-[0.98]">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="font-headline-md text-headline-md font-display-lg text-display-lg bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">CareerBridge AI</div>
+<div class="w-10"></div> <!-- Spacer for center alignment -->
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-container-max-width mx-auto px-margin-mobile pt-[100px] pb-stack-lg">
+<!-- Header Section -->
+<div class="mb-stack-lg space-y-stack-sm text-center">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-on-surface">What career do you want to pursue?</h1>
+<p class="font-body-base text-body-base text-on-surface-variant max-w-md mx-auto">CareerBridge AI will create a personalized learning path based on your goal.</p>
+</div>
+<!-- Career Selection Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md" id="careerGrid">
+<!-- AI Engineer -->
+<label class="career-card glass-card rounded-xl p-stack-md cursor-pointer flex flex-col gap-stack-sm relative overflow-hidden group hover:border-primary/50">
+<input checked="" class="sr-only peer" name="career_goal" type="radio" value="ai_engineer"/>
+<div class="absolute top-4 right-4 w-5 h-5 rounded-full border-2 border-outline-variant selection-ring transition-colors duration-200"></div>
+<div class="flex items-center gap-stack-md mb-2">
+<div class="card-icon-bg w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center transition-colors duration-200">
+<span class="material-symbols-outlined card-icon text-on-surface-variant transition-colors duration-200" data-icon="psychology">psychology</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface text-[20px] leading-tight">AI Engineer</h3>
+</div>
+</div>
+<div class="mt-auto">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">REQUIRED SKILLS</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-highest rounded-full font-body-sm text-body-sm text-on-surface flex items-center gap-1">Python</span>
+<span class="px-3 py-1 bg-surface-container-highest rounded-full font-body-sm text-body-sm text-on-surface flex items-center gap-1">ML</span>
+<span class="px-3 py-1 bg-surface-container-highest rounded-full font-body-sm text-body-sm text-on-surface flex items-center gap-1">PyTorch</span>
+</div>
+</div>
+</label>
+<!-- Data Scientist -->
+<label class="career-card glass-card rounded-xl p-stack-md cursor-pointer flex flex-col gap-stack-sm relative overflow-hidden group hover:border-primary/50">
+<input class="sr-only peer" name="career_goal" type="radio" value="data_scientist"/>
+<div class="absolute top-4 right-4 w-5 h-5 rounded-full border-2 border-outline-variant selection-ring transition-colors duration-200"></div>
+<div class="flex items-center gap-stack-md mb-2">
+<div class="card-icon-bg w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center transition-colors duration-200">
+<span class="material-symbols-outlined card-icon text-on-surface-variant transition-colors duration-200" data-icon="analytics">analytics</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface text-[20px] leading-tight">Data Scientist</h3>
+</div>
+</div>
+<div class="mt-auto">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">REQUIRED SKILLS</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-highest rounded-full font-body-sm text-body-sm text-on-surface flex items-center gap-1">Stats</span>
+<span class="px-3 py-1 bg-surface-container-highest rounded-full font-body-sm text-body-sm text-on-surface flex items-center gap-1">R</span>
+<span class="px-3 py-1 bg-surface-container-highest rounded-full font-body-sm text-body-sm text-on-surface flex items-center gap-1">Python</span>
+</div>
+</div>
+</label>
+<!-- Full Stack Developer -->
+<label class="career-card glass-card rounded-xl p-stack-md cursor-pointer flex flex-col gap-stack-sm relative overflow-hidden group hover:border-primary/50">
+<input class="sr-only peer" name="career_goal" type="radio" value="full_stack"/>
+<div class="absolute top-4 right-4 w-5 h-5 rounded-full border-2 border-outline-variant selection-ring transition-colors duration-200"></div>
+<div class="flex items-center gap-stack-md mb-2">
+<div class="card-icon-bg w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center transition-colors duration-200">
+<span class="material-symbols-outlined card-icon text-on-surface-variant transition-colors duration-200" data-icon="code">code</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface text-[20px] leading-tight">Full Stack Developer</h3>
+</div>
+</div>
+<div class="mt-auto">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">REQUIRED SKILLS</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-highest rounded-full font-body-sm text-body-sm text-on-surface flex items-center gap-1">React</span>
+<span class="px-3 py-1 bg-surface-container-highest rounded-full font-body-sm text-body-sm text-on-surface flex items-center gap-1">Node</span>
+<span class="px-3 py-1 bg-surface-container-highest rounded-full font-body-sm text-body-sm text-on-surface flex items-center gap-1">DB</span>
+</div>
+</div>
+</label>
+<!-- Cloud Engineer -->
+<label class="career-card glass-card rounded-xl p-stack-md cursor-pointer flex flex-col gap-stack-sm relative overflow-hidden group hover:border-primary/50">
+<input class="sr-only peer" name="career_goal" type="radio" value="cloud_engineer"/>
+<div class="absolute top-4 right-4 w-5 h-5 rounded-full border-2 border-outline-variant selection-ring transition-colors duration-200"></div>
+<div class="flex items-center gap-stack-md mb-2">
+<div class="card-icon-bg w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center transition-colors duration-200">
+<span class="material-symbols-outlined card-icon text-on-surface-variant transition-colors duration-200" data-icon="cloud">cloud</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface text-[20px] leading-tight">Cloud Engineer</h3>
+</div>
+</div>
+<div class="mt-auto">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">REQUIRED SKILLS</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-highest rounded-full font-body-sm text-body-sm text-on-surface flex items-center gap-1">AWS</span>
+<span class="px-3 py-1 bg-surface-container-highest rounded-full font-body-sm text-body-sm text-on-surface flex items-center gap-1">Docker</span>
+<span class="px-3 py-1 bg-surface-container-highest rounded-full font-body-sm text-body-sm text-on-surface flex items-center gap-1">Kubernetes</span>
+</div>
+</div>
+</label>
+<!-- Cybersecurity Engineer -->
+<label class="career-card glass-card rounded-xl p-stack-md cursor-pointer flex flex-col gap-stack-sm relative overflow-hidden group hover:border-primary/50">
+<input class="sr-only peer" name="career_goal" type="radio" value="cybersecurity"/>
+<div class="absolute top-4 right-4 w-5 h-5 rounded-full border-2 border-outline-variant selection-ring transition-colors duration-200"></div>
+<div class="flex items-center gap-stack-md mb-2">
+<div class="card-icon-bg w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center transition-colors duration-200">
+<span class="material-symbols-outlined card-icon text-on-surface-variant transition-colors duration-200" data-icon="security">security</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface text-[20px] leading-tight">Cybersecurity Engineer</h3>
+</div>
+</div>
+<div class="mt-auto">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">REQUIRED SKILLS</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-highest rounded-full font-body-sm text-body-sm text-on-surface flex items-center gap-1">Networking</span>
+<span class="px-3 py-1 bg-surface-container-highest rounded-full font-body-sm text-body-sm text-on-surface flex items-center gap-1">Linux</span>
+<span class="px-3 py-1 bg-surface-container-highest rounded-full font-body-sm text-body-sm text-on-surface flex items-center gap-1">Pentesting</span>
+</div>
+</div>
+</label>
+</div>
+</main>
+<!-- Fixed Bottom Action Area -->
+<div class="fixed bottom-0 left-0 w-full p-margin-mobile bg-surface/90 backdrop-blur-lg border-t border-outline-variant/30 shadow-[0_-4px_20px_rgba(77,68,227,0.1)] z-40">
+<div class="max-w-container-max-width mx-auto">
+<button class="w-full bg-primary hover:bg-primary/90 text-on-primary font-headline-md text-[18px] py-4 rounded-xl shadow-md shadow-primary/20 transition-all duration-200 active:scale-[0.98] flex justify-center items-center gap-2">
+                Continue to Skill Analysis
+                <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<script>
+        // Simple script to handle visual selection state
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.career-card');
+            const radios = document.querySelectorAll('input[type="radio"]');
+
+            // Initialize state
+            radios.forEach(radio => {
+                if(radio.checked) {
+                    radio.closest('.career-card').classList.add('selected');
+                }
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remove selected class from all
+                    cards.forEach(c => c.classList.remove('selected'));
+                    // Add to current
+                    this.classList.add('selected');
+                });
+            });
+        });
+    </script>
+</body></html>

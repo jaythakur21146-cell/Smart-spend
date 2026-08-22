@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Request Mentorship</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e0e3e5",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-fixed-dim": "#6bd8cb",
+                        "on-surface-variant": "#464555",
+                        "on-secondary-container": "#fffbff",
+                        "on-tertiary-container": "#81eddf",
+                        "on-tertiary-fixed": "#00201d",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#c3c0ff",
+                        "primary-container": "#4f46e5",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "secondary-fixed": "#f0dbff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-container": "#dad7ff",
+                        "on-surface": "#191c1e",
+                        "primary": "#3525cd",
+                        "secondary-fixed-dim": "#ddb8ff",
+                        "tertiary-container": "#006c63",
+                        "secondary-container": "#9e41f5",
+                        "surface-tint": "#4d44e3",
+                        "on-background": "#191c1e",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#777587",
+                        "on-secondary-fixed-variant": "#6800b4",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#0f0069",
+                        "on-secondary-fixed": "#2c0051",
+                        "secondary": "#831ada",
+                        "outline-variant": "#c7c4d8",
+                        "surface-dim": "#d8dadc",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed": "#e2dfff",
+                        "surface-container": "#eceef0",
+                        "tertiary-fixed": "#89f5e7",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "background": "#f7f9fb",
+                        "tertiary": "#00524b",
+                        "surface-variant": "#e0e3e5",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2d3133"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "margin-desktop": "40px",
+                        "unit": "4px",
+                        "container-max-width": "1280px",
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "body-base": ["Inter"],
+                        "display-lg-mobile": ["Geist"],
+                        "ai-score": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-base": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "ai-score": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(247, 249, 251, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(199, 196, 216, 0.3);
+        }
+        .ai-glow-border {
+            position: relative;
+        }
+        .ai-glow-border::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #831ada, #6bd8cb);
+            border-top-left-radius: 0.5rem;
+            border-bottom-left-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-base min-h-screen relative overflow-x-hidden pt-16 pb-24">
+<!-- Header / TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-stack-sm bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm shadow-primary/5">
+<button class="text-on-surface-variant p-2 flex items-center justify-center hover:bg-primary/5 rounded-full transition-all duration-200">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="font-headline-md text-headline-md text-primary font-bold">Request Mentorship</div>
+<div class="w-10"></div> <!-- Spacer for center alignment -->
+</header>
+<main class="px-margin-mobile md:px-margin-desktop py-stack-lg max-w-container-max-width mx-auto flex flex-col gap-stack-lg">
+<!-- Mentor Card -->
+<section class="glass-panel rounded-xl p-stack-md flex items-center gap-4 shadow-sm shadow-primary/5">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-primary-container relative">
+<img alt="Aman Sharma" class="w-full h-full object-cover" data-alt="A professional headshot of a male AI engineer with a friendly expression, wearing business casual attire in a modern, brightly lit office environment with subtle glassmorphic elements in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKwxURtTi0AivL4AG0DCcKJ2RgbtWYQEjSGC_1lZFfFE-VLkNWx2wdreqMf5w_HCl1e90wePe8Xn_sIk9ep4cucn7hMhKLYvlYXQTJUVO7ib0YCUZKBjfUQlOGAkWNKolm_dYakU6ZY-7zdxicy-8IZBV1-DdL8L1VMiNsxFa6dKjfJ1sGrgnJhbKacvswr_Xm0Y-T9ixjCKrFyBuv3zDJoNQCxsWMc9VatZiy2CT53tzVEXgu4sDt"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-tertiary-fixed-dim rounded-full border-2 border-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-tertiary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex-1">
+<h2 class="font-headline-md text-headline-md text-on-surface">Aman Sharma</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">work</span>
+                    AI Engineer
+                </p>
+<div class="mt-2 flex gap-2">
+<span class="font-label-caps text-label-caps bg-primary/10 text-primary px-2 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">psychology</span>
+                        95% Match
+                    </span>
+</div>
+</div>
+</section>
+<!-- Form Section -->
+<section class="flex flex-col gap-stack-md">
+<!-- Help Needed Dropdown -->
+<div class="flex flex-col gap-unit">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="help-type">Help Needed</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg py-3 px-4 text-on-surface font-body-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" id="help-type">
+<option value="career">Career guidance</option>
+<option value="roadmap">Learning roadmap</option>
+<option value="projects">Project ideas</option>
+<option value="interview">Interview prep</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Preferred Topic -->
+<div class="flex flex-col gap-unit">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="topic">Preferred Topic</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg py-3 px-4 text-on-surface font-body-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" id="topic" type="text" value="Machine Learning"/>
+</div>
+<!-- Message Box -->
+<div class="flex flex-col gap-unit">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="message">Message to Aman</label>
+<div class="ai-glow-border glass-panel rounded-lg shadow-sm shadow-primary/5">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-on-surface font-body-base p-4 rounded-lg resize-none placeholder-on-surface-variant/50" id="message" placeholder="Write your message..." rows="5">Hi Aman, I am currently preparing for an AI Engineer role and noticed your background in building large-scale ML systems. I would love to connect and get your insights on my current learning roadmap and project ideas.</textarea>
+</div>
+</div>
+</section>
+<!-- Submit Button -->
+<button class="mt-stack-sm w-full bg-primary text-on-primary font-headline-md text-headline-md py-4 rounded-xl flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform shadow-md shadow-primary/20" id="submitBtn">
+<span>Send Request</span>
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</main>
+<!-- Success State Overlay (Hidden by default) -->
+<div class="fixed inset-0 z-[100] bg-surface/90 backdrop-blur-md hidden flex-col items-center justify-center px-margin-mobile opacity-0 transition-opacity duration-300" id="successOverlay">
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-stack-lg max-w-sm w-full text-center shadow-[0_8px_32px_rgba(79,70,229,0.15)] transform translate-y-8 transition-transform duration-500" id="successCard">
+<div class="w-20 h-20 bg-tertiary-fixed-dim/20 rounded-full flex items-center justify-center mx-auto mb-stack-md">
+<span class="material-symbols-outlined text-4xl text-tertiary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Request Sent!</h3>
+<p class="font-body-base text-body-base text-on-surface-variant mb-stack-lg">Mentorship request sent successfully to Aman Sharma. You will be notified when they respond.</p>
+<button class="w-full border-2 border-primary text-primary font-headline-md text-body-base py-3 rounded-xl hover:bg-primary/5 transition-colors" id="closeSuccessBtn">
+                Return to Mentors
+            </button>
+</div>
+</div>
+<!-- Script for interaction -->
+<script>
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            const overlay = document.getElementById('successOverlay');
+            const card = document.getElementById('successCard');
+            
+            overlay.classList.remove('hidden');
+            // Trigger reflow
+            void overlay.offsetWidth; 
+            
+            overlay.classList.remove('opacity-0');
+            card.classList.remove('translate-y-8');
+        });
+
+        document.getElementById('closeSuccessBtn').addEventListener('click', function() {
+            const overlay = document.getElementById('successOverlay');
+            const card = document.getElementById('successCard');
+            
+            overlay.classList.add('opacity-0');
+            card.classList.add('translate-y-8');
+            
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+            }, 300);
+        });
+    </script>
+</body></html>

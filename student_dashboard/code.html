@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareerBridge AI - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-highest": "#e0e3e5",
+                      "inverse-on-surface": "#eff1f3",
+                      "tertiary-fixed-dim": "#6bd8cb",
+                      "on-surface-variant": "#464555",
+                      "on-secondary-container": "#fffbff",
+                      "on-tertiary-container": "#81eddf",
+                      "on-tertiary-fixed": "#00201d",
+                      "on-tertiary": "#ffffff",
+                      "surface": "#f7f9fb",
+                      "on-secondary": "#ffffff",
+                      "inverse-primary": "#c3c0ff",
+                      "primary-container": "#4f46e5",
+                      "on-error": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed-variant": "#005049",
+                      "secondary-fixed": "#f0dbff",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "surface-container-low": "#f2f4f6",
+                      "on-primary-container": "#dad7ff",
+                      "on-surface": "#191c1e",
+                      "primary": "#3525cd",
+                      "secondary-fixed-dim": "#ddb8ff",
+                      "tertiary-container": "#006c63",
+                      "secondary-container": "#9e41f5",
+                      "surface-tint": "#4d44e3",
+                      "on-background": "#191c1e",
+                      "surface-bright": "#f7f9fb",
+                      "surface-container-lowest": "#ffffff",
+                      "outline": "#777587",
+                      "on-secondary-fixed-variant": "#6800b4",
+                      "on-primary": "#ffffff",
+                      "on-primary-fixed": "#0f0069",
+                      "on-secondary-fixed": "#2c0051",
+                      "secondary": "#831ada",
+                      "outline-variant": "#c7c4d8",
+                      "surface-dim": "#d8dadc",
+                      "error-container": "#ffdad6",
+                      "surface-container-high": "#e6e8ea",
+                      "primary-fixed": "#e2dfff",
+                      "surface-container": "#eceef0",
+                      "tertiary-fixed": "#89f5e7",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "background": "#f7f9fb",
+                      "tertiary": "#00524b",
+                      "surface-variant": "#e0e3e5",
+                      "error": "#ba1a1a",
+                      "inverse-surface": "#2d3133"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-md": "16px",
+                      "margin-desktop": "40px",
+                      "unit": "4px",
+                      "container-max-width": "1280px",
+                      "stack-lg": "32px",
+                      "stack-sm": "8px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Geist"
+                      ],
+                      "label-caps": [
+                              "Geist"
+                      ],
+                      "body-base": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Geist"
+                      ],
+                      "ai-score": [
+                              "Geist"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Geist"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-base": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "ai-score": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .ai-glow-border {
+            border-left: 2px solid;
+            border-image: linear-gradient(to bottom, #9e41f5, #3525cd) 1;
+        }
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base antialiased pb-[80px]">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-stack-sm bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm shadow-primary/5 h-16">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-headline-md text-headline-md font-display-lg text-display-lg bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">CareerBridge AI</span>
+</div>
+<button class="text-on-surface-variant dark:text-surface-variant hover:bg-primary/5 transition-all duration-200 p-2 rounded-full active:scale-[0.98]">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="pt-20 px-margin-mobile max-w-container-max-width mx-auto flex flex-col gap-stack-lg">
+<!-- Welcome Section -->
+<section class="flex flex-col gap-stack-sm">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-on-surface">Good morning, Aryan 👋</h1>
+<p class="font-body-base text-body-base text-on-surface-variant">Let's build your path to becoming industry-ready.</p>
+</section>
+<!-- Summary Cards Grid (Bento) -->
+<section class="grid grid-cols-2 gap-stack-md">
+<div class="glass-panel p-stack-md rounded-xl shadow-sm shadow-primary/10 flex flex-col gap-stack-sm justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Career Goal</span>
+<span class="material-symbols-outlined text-primary text-[18px]">target</span>
+</div>
+<div class="font-headline-md text-headline-md text-primary truncate">AI Engineer</div>
+</div>
+<div class="glass-panel p-stack-md rounded-xl shadow-sm shadow-primary/10 flex flex-col gap-stack-sm justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Skill Level</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">trending_up</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">Beginner</div>
+</div>
+<div class="glass-panel p-stack-md rounded-xl shadow-sm shadow-primary/10 flex flex-col gap-stack-sm justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Skills</span>
+<span class="material-symbols-outlined text-tertiary text-[18px]">psychology</span>
+</div>
+<div class="flex items-end gap-1">
+<span class="font-headline-md text-headline-md text-on-surface">4</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mb-1">/12</span>
+</div>
+<div class="w-full bg-surface-container-high h-1 rounded-full overflow-hidden mt-1">
+<div class="bg-gradient-to-r from-primary to-tertiary-container h-full rounded-full" style="width: 33%"></div>
+</div>
+</div>
+<div class="glass-panel p-stack-md rounded-xl shadow-sm shadow-primary/10 flex flex-col gap-stack-sm justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Roadmap</span>
+<span class="material-symbols-outlined text-primary text-[18px]">alt_route</span>
+</div>
+<div class="flex items-end gap-1">
+<span class="font-headline-md text-headline-md text-on-surface">32%</span>
+</div>
+<div class="w-full bg-surface-container-high h-1 rounded-full overflow-hidden mt-1">
+<div class="bg-gradient-to-r from-secondary to-primary h-full rounded-full" style="width: 32%"></div>
+</div>
+</div>
+</section>
+<!-- AI Career Readiness Card -->
+<section class="glass-panel rounded-xl shadow-md shadow-primary/10 p-stack-lg relative overflow-hidden flex flex-col items-center justify-center gap-stack-md">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl -mr-10 -mt-10"></div>
+<div class="absolute bottom-0 left-0 w-40 h-40 bg-secondary/5 rounded-full blur-3xl -ml-10 -mb-10"></div>
+<h2 class="font-headline-md text-headline-md text-on-surface w-full text-center relative z-10">AI Career Readiness</h2>
+<div class="relative w-32 h-32 flex items-center justify-center z-10 my-stack-md">
+<svg class="w-full h-full" viewbox="0 0 100 100">
+<!-- Background circle -->
+<circle class="text-surface-container-high stroke-current" cx="50" cy="50" fill="transparent" r="40" stroke-width="8"></circle>
+<!-- Progress circle -->
+<circle class="text-tertiary-container stroke-current progress-ring__circle" cx="50" cy="50" fill="transparent" r="40" stroke-dasharray="251.2" stroke-dashoffset="80.384" stroke-linecap="round" stroke-width="8"></circle> <!-- 251.2 * (1 - 0.68) -->
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-ai-score text-ai-score text-on-surface">68%</span>
+</div>
+</div>
+<div class="ai-glow-border bg-white/50 backdrop-blur-md rounded-r-lg p-stack-md w-full relative z-10 shadow-sm">
+<div class="flex gap-2 items-start">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">tips_and_updates</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<span class="font-medium text-on-surface">AI Insight:</span> You are on the right track. Focus on Machine Learning and Generative AI next.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Skill Gap Section -->
+<section class="flex flex-col gap-stack-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">Skill Gap Analysis</h2>
+<div class="flex flex-col gap-unit">
+<div class="flex items-center justify-between p-stack-sm glass-panel rounded-lg shadow-sm shadow-primary/5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-container text-[16px]">check_circle</span>
+<span class="font-body-base text-body-base text-on-surface font-medium">Python</span>
+</div>
+<span class="px-3 py-1 bg-tertiary-container/10 text-tertiary-container font-label-caps text-label-caps rounded-full">Strong</span>
+</div>
+<div class="flex items-center justify-between p-stack-sm glass-panel rounded-lg shadow-sm shadow-primary/5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+<span class="font-body-base text-body-base text-on-surface font-medium">SQL</span>
+</div>
+<span class="px-3 py-1 bg-primary/10 text-primary font-label-caps text-label-caps rounded-full">Good</span>
+</div>
+<div class="flex items-center justify-between p-stack-sm glass-panel rounded-lg shadow-sm shadow-primary/5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[16px]">radio_button_unchecked</span>
+<span class="font-body-base text-body-base text-on-surface font-medium">Statistics</span>
+</div>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps rounded-full">Beginner</span>
+</div>
+<div class="flex items-center justify-between p-stack-sm glass-panel rounded-lg shadow-sm shadow-primary/5 opacity-70">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[16px]">error</span>
+<span class="font-body-base text-body-base text-on-surface font-medium">Machine Learning</span>
+</div>
+<span class="px-3 py-1 bg-error-container text-on-error-container font-label-caps text-label-caps rounded-full">Missing</span>
+</div>
+<div class="flex items-center justify-between p-stack-sm glass-panel rounded-lg shadow-sm shadow-primary/5 opacity-70">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[16px]">error</span>
+<span class="font-body-base text-body-base text-on-surface font-medium">Deep Learning</span>
+</div>
+<span class="px-3 py-1 bg-error-container text-on-error-container font-label-caps text-label-caps rounded-full">Missing</span>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary font-body-base text-body-base font-medium py-4 rounded-xl shadow-md shadow-primary/20 hover:scale-[1.02] transition-transform duration-200 mt-stack-sm flex justify-center items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+                Analyze My Skills
+            </button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex lg:hidden justify-around items-center px-2 pb-safe py-2 bg-surface/90 dark:bg-inverse-surface/90 backdrop-blur-lg rounded-t-xl shadow-[0_-4px_20px_rgba(77,68,227,0.1)]">
+<button class="flex flex-col items-center justify-center text-primary font-bold hover:opacity-80 active:scale-90 duration-150 p-2 min-w-[64px]">
+<span class="material-symbols-outlined mb-1" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 active:scale-90 duration-150 p-2 min-w-[64px]">
+<span class="material-symbols-outlined mb-1" data-icon="alt_route">alt_route</span>
+<span class="font-label-caps text-label-caps">Roadmap</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 active:scale-90 duration-150 p-2 min-w-[64px]">
+<span class="material-symbols-outlined mb-1" data-icon="psychology">psychology</span>
+<span class="font-label-caps text-label-caps">Skills</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 active:scale-90 duration-150 p-2 min-w-[64px]">
+<span class="material-symbols-outlined mb-1" data-icon="groups">groups</span>
+<span class="font-label-caps text-label-caps">Mentors</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 active:scale-90 duration-150 p-2 min-w-[64px]">
+<span class="material-symbols-outlined mb-1" data-icon="menu">menu</span>
+<span class="font-label-caps text-label-caps">More</span>
+</button>
+</nav>
+</body></html>

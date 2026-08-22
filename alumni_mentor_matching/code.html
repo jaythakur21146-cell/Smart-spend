@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Alumni Mentor Matching - CareerBridge AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#e0e3e5",
+                    "inverse-on-surface": "#eff1f3",
+                    "tertiary-fixed-dim": "#6bd8cb",
+                    "on-surface-variant": "#464555",
+                    "on-secondary-container": "#fffbff",
+                    "on-tertiary-container": "#81eddf",
+                    "on-tertiary-fixed": "#00201d",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#f7f9fb",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#c3c0ff",
+                    "primary-container": "#4f46e5",
+                    "on-error": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#005049",
+                    "secondary-fixed": "#f0dbff",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "surface-container-low": "#f2f4f6",
+                    "on-primary-container": "#dad7ff",
+                    "on-surface": "#191c1e",
+                    "primary": "#3525cd",
+                    "secondary-fixed-dim": "#ddb8ff",
+                    "tertiary-container": "#006c63",
+                    "secondary-container": "#9e41f5",
+                    "surface-tint": "#4d44e3",
+                    "on-background": "#191c1e",
+                    "surface-bright": "#f7f9fb",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#777587",
+                    "on-secondary-fixed-variant": "#6800b4",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#0f0069",
+                    "on-secondary-fixed": "#2c0051",
+                    "secondary": "#831ada",
+                    "outline-variant": "#c7c4d8",
+                    "surface-dim": "#d8dadc",
+                    "error-container": "#ffdad6",
+                    "surface-container-high": "#e6e8ea",
+                    "primary-fixed": "#e2dfff",
+                    "surface-container": "#eceef0",
+                    "tertiary-fixed": "#89f5e7",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "background": "#f7f9fb",
+                    "tertiary": "#00524b",
+                    "surface-variant": "#e0e3e5",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#2d3133"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "margin-desktop": "40px",
+                    "unit": "4px",
+                    "container-max-width": "1280px",
+                    "stack-lg": "32px",
+                    "stack-sm": "8px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "pb-safe": "env(safe-area-inset-bottom)"
+            },
+            "fontFamily": {
+                    "display-lg": ["Geist", "sans-serif"],
+                    "label-caps": ["Geist", "sans-serif"],
+                    "body-base": ["Inter", "sans-serif"],
+                    "display-lg-mobile": ["Geist", "sans-serif"],
+                    "ai-score": ["Geist", "sans-serif"],
+                    "body-sm": ["Inter", "sans-serif"],
+                    "headline-md": ["Geist", "sans-serif"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-base": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "ai-score": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for a cleaner look if needed */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e0e3e5; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-base antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-stack-sm bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm shadow-primary/5">
+<button class="text-on-surface-variant dark:text-surface-variant hover:bg-primary/5 transition-all duration-200 p-2 rounded-full active:scale-[0.98] flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</button>
+<h1 class="font-display-lg-mobile text-display-lg-mobile bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary text-center leading-none tracking-tight">CareerBridge AI</h1>
+<button class="text-on-surface-variant dark:text-surface-variant hover:bg-primary/5 transition-all duration-200 p-2 rounded-full active:scale-[0.98] flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-container-max-width mx-auto pt-[80px] pb-[100px] px-margin-mobile flex flex-col gap-stack-lg">
+<!-- Header Section -->
+<section class="flex flex-col gap-stack-sm pt-4">
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-on-surface">Recommended Alumni Mentors</h2>
+<p class="font-body-base text-body-base text-on-surface-variant">Mentors selected based on your career goal, skill gaps and interests.</p>
+</section>
+<!-- Mentor Cards List -->
+<section class="flex flex-col gap-stack-md">
+<!-- Card 1: Aman Sharma (High Match) -->
+<article class="bg-surface rounded-xl border border-outline-variant/30 shadow-sm shadow-primary/5 p-stack-md flex flex-col gap-stack-md relative overflow-hidden transition-all duration-300 hover:shadow-md hover:border-primary/30">
+<!-- Header / Profile Info -->
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="relative w-16 h-16 rounded-full overflow-hidden border-2 border-surface-container-highest shrink-0">
+<img alt="Aman Sharma Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a young South Asian male software engineer in a bright, modern tech office setting. He is wearing a neat, casual button-down shirt. Soft, natural lighting creates a clean, corporate SaaS aesthetic with a light-mode feel. High quality, crisp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAECqb0yfHCuY-MfuzP3KPrKXrmbQjLC6LtODa8_tRwGRp1fPRAGrqckb3xYdDuKM0IYxJZtWEhixTivdKEn1ZIncU1uoqISCZBzHz5LxIxObmdGIvUe6es1mQYxHnrg7cnanfOt0PP4fwxImhBlxX2EOfbRLEZC74fQID29AWQQ6WC7j_TRmlkhzGLP-jyHvkMCl75KkKijjEbg2erCCn18rWzIXbYhH-Rwq3_Io-JWV9CcsRRjnKy"/>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface">Aman Sharma</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">AI Engineer at Google</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px] text-outline" data-icon="work_history">work_history</span>
+<span class="font-label-caps text-label-caps text-outline">4yrs exp</span>
+</div>
+</div>
+</div>
+<!-- Match Score Ring (High Match - Teal) -->
+<div class="relative w-14 h-14 flex items-center justify-center shrink-0">
+<svg class="w-full h-full transform -rotate-90 absolute top-0 left-0" viewbox="0 0 36 36">
+<path class="text-surface-container-high stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3"></path>
+<path class="text-tertiary stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="94, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<span class="font-ai-score text-ai-score text-tertiary z-10">94%</span>
+</div>
+</div>
+<!-- AI Insight Box -->
+<div class="border-l-2 border-secondary bg-primary/5 backdrop-blur-md p-3 rounded-r-lg flex gap-3 items-start">
+<span class="material-symbols-outlined text-secondary icon-fill mt-0.5 text-[20px]" data-icon="lightbulb">lightbulb</span>
+<p class="font-body-sm text-body-sm text-on-surface"><strong>Why matched:</strong> Covers ML, DL, and GenAI gaps.</p>
+</div>
+<!-- Match Breakdown -->
+<div class="flex flex-col gap-2 pt-2 border-t border-surface-container-highest">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant font-body-sm">Career Role</span>
+<div class="w-32 h-1.5 bg-surface-container-high rounded-full overflow-hidden flex">
+<div class="h-full bg-tertiary w-[95%]"></div>
+</div>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant font-body-sm">Skill Coverage</span>
+<div class="w-32 h-1.5 bg-surface-container-high rounded-full overflow-hidden flex">
+<div class="h-full bg-tertiary w-[98%]"></div>
+</div>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant font-body-sm">Experience Alignment</span>
+<div class="w-32 h-1.5 bg-surface-container-high rounded-full overflow-hidden flex">
+<div class="h-full bg-tertiary w-[88%]"></div>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-3 pt-2">
+<button class="flex-1 bg-transparent border border-primary text-primary hover:bg-primary/5 transition-colors duration-200 py-2.5 rounded-lg font-label-caps text-label-caps flex items-center justify-center">View Mentor</button>
+<button class="flex-1 bg-primary text-on-primary hover:scale-[1.02] transition-transform duration-200 py-2.5 rounded-lg font-label-caps text-label-caps flex items-center justify-center gap-2 shadow-sm shadow-primary/20">
+                        Request Mentorship
+                    </button>
+</div>
+</article>
+<!-- Card 2: Priya Gupta (Moderate Match) -->
+<article class="bg-surface rounded-xl border border-outline-variant/30 shadow-sm shadow-primary/5 p-stack-md flex flex-col gap-stack-md relative overflow-hidden transition-all duration-300 hover:shadow-md hover:border-primary/30">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="relative w-16 h-16 rounded-full overflow-hidden border-2 border-surface-container-highest shrink-0">
+<img alt="Priya Gupta Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a young South Asian female data scientist in a bright, modern corporate environment. She is wearing a smart casual blazer. Soft, natural light emphasizes a clean, sophisticated SaaS platform aesthetic. High resolution, shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnIKpLZzhd9zuE3m_sWnAIG1yzTk2kw-NLyiEWHNHKxWhcLxYP0GODqEI9GKKM59D5gtuLVgHqazW0xWSFokW4Uij-ej4CfrB6fsM5DE2UTk2a406yrkICfP7mz4iUdqkf0AtU9giGULGfaQwzYZQiK2qDjKJcixjflDMNz3B-eTHpjhiBMVcfnlhRyuZALW08KTjX1S5vCl_0LI7o1IBog0tELDC_gMXRgVJVmu1sNG5G4R3F93wb"/>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface">Priya Gupta</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Data Scientist at Amazon</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px] text-outline" data-icon="work_history">work_history</span>
+<span class="font-label-caps text-label-caps text-outline">3yrs exp</span>
+</div>
+</div>
+</div>
+<!-- Match Score Ring (Moderate Match - Primary) -->
+<div class="relative w-14 h-14 flex items-center justify-center shrink-0">
+<svg class="w-full h-full transform -rotate-90 absolute top-0 left-0" viewbox="0 0 36 36">
+<path class="text-surface-container-high stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3"></path>
+<path class="text-primary stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="89, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<span class="font-ai-score text-ai-score text-primary z-10">89%</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 pt-2 border-t border-surface-container-highest">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant font-body-sm">Career Role</span>
+<div class="w-32 h-1.5 bg-surface-container-high rounded-full overflow-hidden flex">
+<div class="h-full bg-primary w-[90%]"></div>
+</div>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant font-body-sm">Skill Coverage</span>
+<div class="w-32 h-1.5 bg-surface-container-high rounded-full overflow-hidden flex">
+<div class="h-full bg-primary w-[85%]"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 pt-2">
+<button class="flex-1 bg-transparent border border-primary text-primary hover:bg-primary/5 transition-colors duration-200 py-2.5 rounded-lg font-label-caps text-label-caps flex items-center justify-center">View Mentor</button>
+<button class="flex-1 bg-primary text-on-primary hover:scale-[1.02] transition-transform duration-200 py-2.5 rounded-lg font-label-caps text-label-caps flex items-center justify-center gap-2 shadow-sm shadow-primary/20">
+                        Request Mentorship
+                    </button>
+</div>
+</article>
+<!-- Card 3: Rahul Varma (Moderate Match) -->
+<article class="bg-surface rounded-xl border border-outline-variant/30 shadow-sm shadow-primary/5 p-stack-md flex flex-col gap-stack-md relative overflow-hidden transition-all duration-300 hover:shadow-md hover:border-primary/30">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="relative w-16 h-16 rounded-full overflow-hidden border-2 border-surface-container-highest shrink-0">
+<img alt="Rahul Varma Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a young South Asian male machine learning engineer in a clean, brightly lit office environment. He wears a simple, high-quality solid t-shirt. The overall vibe is modern, tech-focused, and matches a premium light-mode SaaS UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_0yUfrxZNCFHzGW8NWNKqFTCH27ZZ4ii74_SEwHaqWyTGgDB2pduqq0J_e7H9NQWxpVr14xQ1zQ_J2c85qXgg1TYp0y-AWzD15cZdx4COKM7v9RXqBRd0UhYuuiaRz6Y1TYMIcCUVcz91vzAyCl3ly4A-3Nj_jltSatNB-WzoL8CLoApZoPE1kDIyC_nnIcnlDJ-6aQfbCfbQau5ZrU6e9yuywVyr53aMbNXDnZYO7ebrqHPxo89i"/>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface">Rahul Varma</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ML Engineer at Meta</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px] text-outline" data-icon="work_history">work_history</span>
+<span class="font-label-caps text-label-caps text-outline">2yrs exp</span>
+</div>
+</div>
+</div>
+<!-- Match Score Ring (Moderate Match - Primary) -->
+<div class="relative w-14 h-14 flex items-center justify-center shrink-0">
+<svg class="w-full h-full transform -rotate-90 absolute top-0 left-0" viewbox="0 0 36 36">
+<path class="text-surface-container-high stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3"></path>
+<path class="text-primary stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="84, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<span class="font-ai-score text-ai-score text-primary z-10">84%</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 pt-2 border-t border-surface-container-highest">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant font-body-sm">Career Role</span>
+<div class="w-32 h-1.5 bg-surface-container-high rounded-full overflow-hidden flex">
+<div class="h-full bg-primary w-[85%]"></div>
+</div>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant font-body-sm">Skill Coverage</span>
+<div class="w-32 h-1.5 bg-surface-container-high rounded-full overflow-hidden flex">
+<div class="h-full bg-primary w-[80%]"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 pt-2">
+<button class="flex-1 bg-transparent border border-primary text-primary hover:bg-primary/5 transition-colors duration-200 py-2.5 rounded-lg font-label-caps text-label-caps flex items-center justify-center">View Mentor</button>
+<button class="flex-1 bg-primary text-on-primary hover:scale-[1.02] transition-transform duration-200 py-2.5 rounded-lg font-label-caps text-label-caps flex items-center justify-center gap-2 shadow-sm shadow-primary/20">
+                        Request Mentorship
+                    </button>
+</div>
+</article>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex lg:hidden justify-around items-center px-2 pb-safe py-2 bg-surface/90 dark:bg-inverse-surface/90 backdrop-blur-lg border-t border-outline-variant/30 shadow-[0_-4px_20px_rgba(77,68,227,0.1)] rounded-t-xl">
+<!-- Home (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 flex-1 py-2" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<!-- Roadmap (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 flex-1 py-2" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="alt_route">alt_route</span>
+<span class="font-label-caps text-label-caps">Roadmap</span>
+</a>
+<!-- Skills (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 flex-1 py-2" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="psychology">psychology</span>
+<span class="font-label-caps text-label-caps">Skills</span>
+</a>
+<!-- Mentors (Active) -->
+<a class="flex flex-col items-center justify-center text-primary font-bold active:scale-90 duration-150 flex-1 py-2 relative" href="#">
+<!-- Optional active indicator pill behind icon could go here if design system evolved, but sticking to text color for now based on JSON -->
+<span class="material-symbols-outlined icon-fill mb-1" data-icon="groups">groups</span>
+<span class="font-label-caps text-label-caps">Mentors</span>
+</a>
+<!-- More (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 flex-1 py-2" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="menu">menu</span>
+<span class="font-label-caps text-label-caps">More</span>
+</a>
+</nav>
+</body></html>

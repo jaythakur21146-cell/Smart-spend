@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Progress - CareerBridge AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e0e3e5",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-fixed-dim": "#6bd8cb",
+                        "on-surface-variant": "#464555",
+                        "on-secondary-container": "#fffbff",
+                        "on-tertiary-container": "#81eddf",
+                        "on-tertiary-fixed": "#00201d",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#c3c0ff",
+                        "primary-container": "#4f46e5",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "secondary-fixed": "#f0dbff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-container": "#dad7ff",
+                        "on-surface": "#191c1e",
+                        "primary": "#3525cd",
+                        "secondary-fixed-dim": "#ddb8ff",
+                        "tertiary-container": "#006c63",
+                        "secondary-container": "#9e41f5",
+                        "surface-tint": "#4d44e3",
+                        "on-background": "#191c1e",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#777587",
+                        "on-secondary-fixed-variant": "#6800b4",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#0f0069",
+                        "on-secondary-fixed": "#2c0051",
+                        "secondary": "#831ada",
+                        "outline-variant": "#c7c4d8",
+                        "surface-dim": "#d8dadc",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed": "#e2dfff",
+                        "surface-container": "#eceef0",
+                        "tertiary-fixed": "#89f5e7",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "background": "#f7f9fb",
+                        "tertiary": "#00524b",
+                        "surface-variant": "#e0e3e5",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2d3133"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "margin-desktop": "40px",
+                        "unit": "4px",
+                        "container-max-width": "1280px",
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "body-base": ["Inter"],
+                        "display-lg-mobile": ["Geist"],
+                        "ai-score": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-base": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "ai-score": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ai-glow {
+            box-shadow: 0 0 15px rgba(53, 37, 205, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-base min-h-screen pb-[100px] md:pb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-stack-sm bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm shadow-primary/5">
+<button class="text-on-surface-variant dark:text-surface-variant hover:bg-primary/5 transition-all duration-200 rounded-full p-2 flex items-center justify-center hover:scale-[0.98]">
+<span class="material-symbols-outlined">auto_awesome</span>
+</button>
+<div class="font-headline-md text-headline-md bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary text-center font-bold">
+            CareerBridge AI
+        </div>
+<button class="text-on-surface-variant dark:text-surface-variant hover:bg-primary/5 transition-all duration-200 rounded-full p-2 flex items-center justify-center hover:scale-[0.98]">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Main Mobile Canvas -->
+<main class="pt-[88px] px-margin-mobile flex flex-col gap-stack-lg max-w-md mx-auto">
+<!-- Header -->
+<header>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-on-surface tracking-tight">My Career Growth</h1>
+</header>
+<!-- Large Readiness Chart (Glassmorphic) -->
+<section class="bg-surface-container-lowest/80 backdrop-blur-xl rounded-xl p-6 border border-primary/10 shadow-sm shadow-primary/5 relative overflow-hidden">
+<div class="absolute -left-4 -top-4 w-24 h-24 bg-primary/10 rounded-full blur-2xl"></div>
+<div class="absolute -right-4 -bottom-4 w-32 h-32 bg-secondary/10 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-end mb-4">
+<div>
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-1">AI-Assessed Readiness</div>
+<div class="font-display-lg-mobile text-display-lg-mobile text-primary font-bold">68%</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">psychology_alt</span>
+</div>
+<!-- Linear Progress Bar -->
+<div class="w-full h-3 bg-surface-container-high rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full bg-gradient-to-r from-primary to-secondary w-[68%] rounded-full shadow-[0_0_12px_rgba(53,37,205,0.4)]"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-3">You are on track to meet your baseline goals for Q4.</p>
+</div>
+</section>
+<!-- Stats Grid (Bento Style) -->
+<section class="grid grid-cols-2 gap-3">
+<!-- Streak - Full Width -->
+<div class="col-span-2 bg-gradient-to-br from-primary/10 to-primary/5 rounded-xl p-5 border border-primary/20 backdrop-blur-md flex items-center justify-between">
+<div>
+<div class="font-label-caps text-label-caps text-primary tracking-wider">Learning Streak</div>
+<div class="font-headline-md text-headline-md text-primary mt-1 flex items-baseline gap-1">
+                        12 <span class="font-body-sm text-body-sm">Days</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+</div>
+<!-- Projects -->
+<div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 shadow-sm flex flex-col justify-between h-28">
+<span class="material-symbols-outlined text-secondary opacity-80">folder_open</span>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface">3</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">Projects</div>
+</div>
+</div>
+<!-- Mentorship -->
+<div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 shadow-sm flex flex-col justify-between h-28">
+<span class="material-symbols-outlined text-tertiary-container opacity-80">co_present</span>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface">2</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">Sessions</div>
+</div>
+</div>
+</section>
+<!-- Skill Progress List -->
+<section class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-5 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+                Skill Progress
+            </h2>
+<div class="flex flex-col gap-4">
+<!-- Python -->
+<div>
+<div class="flex justify-between items-end mb-1.5">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Python</span>
+<span class="font-label-caps text-label-caps text-primary font-bold">90%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[90%] rounded-full"></div>
+</div>
+</div>
+<!-- SQL -->
+<div>
+<div class="flex justify-between items-end mb-1.5">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">SQL</span>
+<span class="font-label-caps text-label-caps text-primary font-bold">80%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[80%] rounded-full opacity-90"></div>
+</div>
+</div>
+<!-- Statistics -->
+<div>
+<div class="flex justify-between items-end mb-1.5">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Statistics</span>
+<span class="font-label-caps text-label-caps text-primary font-bold">55%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary/70 w-[55%] rounded-full"></div>
+</div>
+</div>
+<!-- ML -->
+<div>
+<div class="flex justify-between items-end mb-1.5">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">ML</span>
+<span class="font-label-caps text-label-caps text-primary font-bold">35%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary/50 w-[35%] rounded-full"></div>
+</div>
+</div>
+<!-- DL -->
+<div>
+<div class="flex justify-between items-end mb-1.5">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">DL</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant font-bold">10%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-outline-variant w-[10%] rounded-full"></div>
+</div>
+</div>
+<!-- GenAI -->
+<div>
+<div class="flex justify-between items-end mb-1.5">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">GenAI</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant font-bold">5%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-outline-variant w-[5%] rounded-full"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Future Features -->
+<section class="bg-surface-container rounded-xl p-5 border border-dashed border-outline-variant/50 relative overflow-hidden mt-2">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent"></div>
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+                    Coming Soon
+                </h3>
+<ul class="flex flex-col gap-3">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary/60 text-xl mt-0.5">verified</span>
+<div>
+<div class="font-body-base text-body-base text-on-surface font-medium">AI Skill Assessment</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Automated technical evaluations.</div>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary/60 text-xl mt-0.5">data_object</span>
+<div>
+<div class="font-body-base text-body-base text-on-surface font-medium">GitHub Analysis</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Code-level skill verification.</div>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary/60 text-xl mt-0.5">document_scanner</span>
+<div>
+<div class="font-body-base text-body-base text-on-surface font-medium">Resume AI</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Intelligent optimization and gap analysis.</div>
+</div>
+</li>
+</ul>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex lg:hidden justify-around items-center px-2 pb-safe py-2 bg-surface/90 dark:bg-inverse-surface/90 backdrop-blur-lg border-t border-outline-variant/30 shadow-[0_-4px_20px_rgba(77,68,227,0.1)] rounded-t-xl">
+<!-- Home -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-all w-16 h-14">
+<span class="material-symbols-outlined mb-1 text-2xl">home</span>
+<span class="font-label-caps text-[10px] leading-tight">Home</span>
+</button>
+<!-- Roadmap -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-all w-16 h-14">
+<span class="material-symbols-outlined mb-1 text-2xl">alt_route</span>
+<span class="font-label-caps text-[10px] leading-tight">Roadmap</span>
+</button>
+<!-- Skills (Active based on context of screen) -->
+<button class="flex flex-col items-center justify-center text-primary font-bold hover:opacity-80 transition-all w-16 h-14 scale-90 duration-150 relative">
+<div class="absolute inset-0 bg-primary/10 rounded-xl blur-sm -z-10"></div>
+<span class="material-symbols-outlined mb-1 text-2xl" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-label-caps text-[10px] leading-tight">Skills</span>
+</button>
+<!-- Mentors -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-all w-16 h-14">
+<span class="material-symbols-outlined mb-1 text-2xl">groups</span>
+<span class="font-label-caps text-[10px] leading-tight">Mentors</span>
+</button>
+<!-- More -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-all w-16 h-14">
+<span class="material-symbols-outlined mb-1 text-2xl">menu</span>
+<span class="font-label-caps text-[10px] leading-tight">More</span>
+</button>
+</nav>
+</body></html>

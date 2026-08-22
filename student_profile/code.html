@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Profile - CareerBridge AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#e0e3e5",
+                    "inverse-on-surface": "#eff1f3",
+                    "tertiary-fixed-dim": "#6bd8cb",
+                    "on-surface-variant": "#464555",
+                    "on-secondary-container": "#fffbff",
+                    "on-tertiary-container": "#81eddf",
+                    "on-tertiary-fixed": "#00201d",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#f7f9fb",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#c3c0ff",
+                    "primary-container": "#4f46e5",
+                    "on-error": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#005049",
+                    "secondary-fixed": "#f0dbff",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "surface-container-low": "#f2f4f6",
+                    "on-primary-container": "#dad7ff",
+                    "on-surface": "#191c1e",
+                    "primary": "#3525cd",
+                    "secondary-fixed-dim": "#ddb8ff",
+                    "tertiary-container": "#006c63",
+                    "secondary-container": "#9e41f5",
+                    "surface-tint": "#4d44e3",
+                    "on-background": "#191c1e",
+                    "surface-bright": "#f7f9fb",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#777587",
+                    "on-secondary-fixed-variant": "#6800b4",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#0f0069",
+                    "on-secondary-fixed": "#2c0051",
+                    "secondary": "#831ada",
+                    "outline-variant": "#c7c4d8",
+                    "surface-dim": "#d8dadc",
+                    "error-container": "#ffdad6",
+                    "surface-container-high": "#e6e8ea",
+                    "primary-fixed": "#e2dfff",
+                    "surface-container": "#eceef0",
+                    "tertiary-fixed": "#89f5e7",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "background": "#f7f9fb",
+                    "tertiary": "#00524b",
+                    "surface-variant": "#e0e3e5",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#2d3133"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "margin-desktop": "40px",
+                    "unit": "4px",
+                    "container-max-width": "1280px",
+                    "stack-lg": "32px",
+                    "stack-sm": "8px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Geist"],
+                    "label-caps": ["Geist"],
+                    "body-base": ["Inter"],
+                    "display-lg-mobile": ["Geist"],
+                    "ai-score": ["Geist"],
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Geist"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-base": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "ai-score": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 4px 20px rgba(53, 37, 205, 0.05);
+        }
+        .ai-layer {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-left: 2px solid theme('colors.secondary');
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-stack-sm bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm shadow-primary/5">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-primary/5 transition-all duration-200 text-on-surface-variant dark:text-surface-variant">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">CareerBridge AI</h1>
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-primary/5 transition-all duration-200 text-on-surface-variant dark:text-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto space-y-stack-lg pb-safe">
+<!-- Profile Header Section -->
+<section class="glass-card rounded-xl p-stack-md flex flex-col items-center mt-stack-md">
+<div class="relative w-24 h-24 mb-stack-sm">
+<img class="w-full h-full object-cover rounded-full border-4 border-surface-container-lowest shadow-sm shadow-primary/10" data-alt="A professional headshot of a young male college student in a clean, modern, brightly lit environment. Soft studio lighting emphasizing a confident expression. The background is a subtle, out-of-focus tech workspace with a light mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARe8jUHzDuzL_RzSSl0h_oh-Z2ee4nLeYuo-jgu6V9ZtiZrGSw_VuGHNC_5pkNCReQIFdeDWeJZb7pH9g-Pt8vMHvFe_rnDp6LKq017qPGFH1dSBVC0VfIt2qiB6G4ITevz-5onzbXgC53IYMmoSWdtpl3RhDvJkFwrGiou-vq9zF8QSXF2f59at1zEmTAEQSsKeBfG70glAyr4_L3o8OLNL3iyO4oNB-CIEcYHjmb-ERTORhX82Jh"/>
+<div class="absolute bottom-0 right-0 bg-primary text-on-primary rounded-full p-1 border-2 border-surface-container-lowest">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</div>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Aryan Sharma</h2>
+<p class="font-body-base text-body-base text-on-surface-variant">Student Profile</p>
+</section>
+<!-- Academic Information Bento -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="glass-card rounded-xl p-stack-md">
+<div class="flex items-center gap-stack-sm mb-stack-sm">
+<span class="material-symbols-outlined text-primary">school</span>
+<h3 class="font-body-base text-body-base font-semibold text-on-surface">Academic Details</h3>
+</div>
+<div class="space-y-stack-sm">
+<div class="flex justify-between items-center py-2 border-b border-surface-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">College</span>
+<span class="font-body-base text-body-base font-medium">University of Technology</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-surface-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Degree</span>
+<span class="font-body-base text-body-base font-medium">B.Tech Computer Science</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-surface-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Year</span>
+<span class="font-body-base text-body-base font-medium">Senior (4th Year)</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Experience</span>
+<span class="font-body-base text-body-base font-medium text-tertiary-container bg-tertiary-fixed px-2 py-1 rounded-full text-[12px]">Beginner</span>
+</div>
+</div>
+</div>
+<!-- Career Goal & Actions -->
+<div class="space-y-stack-md">
+<div class="ai-layer rounded-xl p-stack-md">
+<div class="flex items-center gap-stack-sm mb-stack-sm">
+<span class="material-symbols-outlined text-secondary">explore</span>
+<h3 class="font-body-base text-body-base font-semibold text-on-surface">Career Target</h3>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-headline-md text-headline-md text-primary font-bold">AI Engineer</span>
+<div class="w-12 h-12 rounded-full border-4 border-secondary flex items-center justify-center text-secondary font-ai-score text-ai-score">
+                            65
+                        </div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 text-[12px]">Match score based on current skills</p>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<button class="bg-primary hover:bg-primary/90 text-on-primary font-body-base text-body-base py-3 px-6 rounded-lg font-medium transition-transform transform hover:scale-[1.02] active:scale-[0.98] w-full flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+                        Edit Profile
+                    </button>
+<button class="bg-transparent border border-primary text-tertiary-container hover:bg-primary/5 font-body-base text-body-base py-3 px-6 rounded-lg font-medium transition-all w-full flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+                        Update Skills
+                    </button>
+</div>
+</div>
+</section>
+<!-- Current Skills Section -->
+<section class="glass-card rounded-xl p-stack-md">
+<div class="flex items-center justify-between mb-stack-md">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary">code</span>
+<h3 class="font-body-base text-body-base font-semibold text-on-surface">Current Skills</h3>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">4 Active</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface border border-outline-variant/30 font-body-sm text-body-sm">
+                    Python
+                    <span class="material-symbols-outlined text-[14px] text-secondary">auto_awesome</span>
+</span>
+<span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface border border-outline-variant/30 font-body-sm text-body-sm">
+                    SQL
+                </span>
+<span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface border border-outline-variant/30 font-body-sm text-body-sm">
+                    HTML
+                </span>
+<span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface border border-outline-variant/30 font-body-sm text-body-sm">
+                    CSS
+                </span>
+<button class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-dashed border-primary text-primary hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</section>
+</main>
+<!-- NavigationDrawer (Hidden on Mobile) -->
+<nav class="hidden lg:flex flex-col h-screen py-stack-md fixed left-0 top-20 bg-surface dark:bg-surface-dim border-r border-outline-variant/20 shadow-md shadow-primary/10 w-72 rounded-r-xl z-40">
+<div class="px-margin-desktop mb-stack-lg">
+<div class="flex items-center gap-stack-sm">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Small avatar of Student User" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBupouq9fPU4LY_NM9OXa7XyIjEBYN6CPwgW89wmpS2JXX-5oCINLu-I6IfD7RZP5pGn5sXxDXPMe8MofW6OlBdlSbYUYgQPSDJT5vTfDA_rjFNJzjRrAQ4p_g7866ZDHgJO-AmdAyjWSyi1uCXvIvFg6gseCcXE_VuYHXePTj7tBsvn3MLFYomGaXElBFlfAKTNl_Bid-h7heRMCafGZmtuaS5iwuRSOxeKEaW88VS68aQnGCdYvAV"/>
+<div>
+<div class="font-body-base text-body-base font-medium">Alex Rivera</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Computer Science Senior</div>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto space-y-1">
+<a class="flex items-center gap-stack-sm py-2 px-margin-desktop text-on-surface-variant hover:bg-surface-container-highest rounded-full mx-2 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-base text-body-base">Dashboard</span>
+</a>
+<a class="flex items-center gap-stack-sm py-2 px-margin-desktop bg-primary-container text-on-primary-container font-bold rounded-full mx-2 scale-[0.99]" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-body-base text-body-base">My Profile</span>
+</a>
+<a class="flex items-center gap-stack-sm py-2 px-margin-desktop text-on-surface-variant hover:bg-surface-container-highest rounded-full mx-2 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="track_changes">track_changes</span>
+<span class="font-body-base text-body-base">Career Goal</span>
+</a>
+<a class="flex items-center gap-stack-sm py-2 px-margin-desktop text-on-surface-variant hover:bg-surface-container-highest rounded-full mx-2 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-body-base text-body-base">Skill Analysis</span>
+</a>
+<a class="flex items-center gap-stack-sm py-2 px-margin-desktop text-on-surface-variant hover:bg-surface-container-highest rounded-full mx-2 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="alt_route">alt_route</span>
+<span class="font-body-base text-body-base">Career Roadmap</span>
+</a>
+</div>
+</nav>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex lg:hidden justify-around items-center px-2 pb-safe py-2 bg-surface/90 dark:bg-inverse-surface/90 backdrop-blur-lg shadow-[0_-4px_20px_rgba(77,68,227,0.1)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity p-2" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity p-2" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]" data-icon="alt_route">alt_route</span>
+<span class="font-label-caps text-label-caps">Roadmap</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity p-2" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]" data-icon="psychology">psychology</span>
+<span class="font-label-caps text-label-caps">Skills</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity p-2" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]" data-icon="groups">groups</span>
+<span class="font-label-caps text-label-caps">Mentors</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold hover:opacity-80 transition-opacity p-2 scale-90 duration-150" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]" data-icon="menu">menu</span>
+<span class="font-label-caps text-label-caps">More</span>
+</a>
+</nav>
+</body></html>
